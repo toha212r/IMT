@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCalc - Твой личный помощник здоровья</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <span class="logo-icon">❤️</span>
+                <span class="logo-text">HealthCalc</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-section="home">Главная</a></li>
+                <li><a href="#calculator" class="nav-link" data-section="calculator">Калькулятор</a></li>
+                <li><a href="#tips" class="nav-link" data-section="tips">Советы</a></li>
+                <li><a href="#features" class="nav-link" data-section="features">Функции</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">О нас</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Контакт</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Section: Home -->
+        <section id="home" class="section home-section active">
+            <div class="home-content">
+                <div class="home-text">
+                    <h1 class="main-title">Узнай свой ИМТ за 10 секунд</h1>
+                    <p class="main-subtitle">Контроль веса • Здоровье • Энергия</p>
+                    <p class="main-description">Рассчитай индекс массы тела и получи персональные советы для здорового образа жизни</p>
+                    <button class="cta-button" onclick="scrollToSection('calculator')">Рассчитать ИМТ</button>
+                </div>
+                <div class="home-illustration">
+                    <div class="illustration-card">
+                        <div class="illustration-icon">📊</div>
+                        <p>Анализ тела</p>
+                    </div>
+                    <div class="illustration-card">
+                        <div class="illustration-icon">💡</div>
+                        <p>Персональные советы</p>
+                    </div>
+                    <div class="illustration-card">
+                        <div class="illustration-icon">🎯</div>
+                        <p>Достигай целей</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Calculator -->
+        <section id="calculator" class="section calculator-section">
+            <div class="section-header">
+                <h2 class="section-title">Калькулятор ИМТ</h2>
+                <p class="section-subtitle">Введи свои данные и получи полный анализ</p>
+            </div>
+            
+            <div class="calculator-container">
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="height">Рост (см)</label>
+                        <input type="number" id="height" placeholder="170" min="100" max="250">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Вес (кг)</label>
+                        <input type="number" id="weight" placeholder="75" min="20" max="300">
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Возраст (лет)</label>
+                        <input type="number" id="age" placeholder="25" min="10" max="120">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Пол</label>
+                        <select id="gender">
+                            <option value="">Выбери пол</option>
+                            <option value="male">Мужской</option>
+                            <option value="female">Женский</option>
+                        </select>
+                    </div>
+                    <button class="btn-calculate" onclick="calculateBMI()">Рассчитать</button>
+                </div>
+
+                <div class="calculator-result" id="resultContainer" style="display: none;">
+                    <div class="result-card">
+                        <div class="result-bmi-value" id="bmiValue">0</div>
+                        <div class="result-category" id="bmiCategory">Ожидание расчёта</div>
+                        <div class="result-scale">
+                            <div class="scale-bar">
+                                <div class="scale-indicator" id="scaleIndicator"></div>
+                            </div>
+                            <div class="scale-labels">
+                                <span>Недост</span>
+                                <span>Норма</span>
+                                <span>Лишний</span>
+                                <span>Ожирение</span>
+                            </div>
+                        </div>
+                        <p class="result-description" id="resultDescription">Введи данные для анализа</p>
+                        
+                        <div class="result-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Норма для тебя:</span>
+                                <span class="stat-value" id="normalRange">18.5 - 24.9</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Суточный калории (TDEE):</span>
+                                <span class="stat-value" id="tdeeValue">2000</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Идеальный вес:</span>
+                                <span class="stat-value" id="idealWeight">65-75 кг</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Health Tips -->
+        <section id="tips" class="section tips-section">
+            <div class="section-header">
+                <h2 class="section-title">Советы по здоровью</h2>
+                <p class="section-subtitle">Персональные рекомендации на основе твоих данных</p>
+            </div>
+
+            <div class="tips-container" id="tipsContainer">
+                <div class="tip-placeholder">
+                    <p>Рассчитай ИМТ, чтобы получить персональные советы</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Additional Features -->
+        <section id="features" class="section features-section">
+            <div class="section-header">
+                <h2 class="section-title">Дополнительные функции</h2>
+                <p class="section-subtitle">Углубленный анализ здоровья и рекомендации</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Water Intake -->
+                <div class="feature-card">
+                    <div class="feature-icon">💧</div>
+                    <h3>Норма воды</h3>
+                    <p class="feature-value" id="waterIntake">2.0 л</p>
+                    <p class="feature-description">в день для нормального здоровья</p>
+                    <p class="feature-tip" id="waterTip">Введи данные, чтобы получить рекомендацию</p>
+                </div>
+
+                <!-- Activity Level -->
+                <div class="feature-card">
+                    <div class="feature-icon">🏃</div>
+                    <h3>Уровень активности</h3>
+                    <select id="activityLevel" onchange="updateHealthMetrics()">
+                        <option value="">Выбери уровень</option>
+                        <option value="sedentary">Сидячий образ жизни (1.2)</option>
+                        <option value="light">Лёгкая активность (1.375)</option>
+                        <option value="moderate">Умеренная активность (1.55)</option>
+                        <option value="active">Высокая активность (1.725)</option>
+                        <option value="very_active">Очень высокая (1.9)</option>
+                    </select>
+                </div>
+
+                <!-- Goal -->
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Твоя цель</h3>
+                    <select id="goal" onchange="updateHealthMetrics()">
+                        <option value="">Выбери цель</option>
+                        <option value="lose">Похудеть</option>
+                        <option value="maintain">Поддерживать вес</option>
+                        <option value="gain">Набрать массу</option>
+                    </select>
+                </div>
+
+                <!-- Health Score -->
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Индекс здоровья</h3>
+                    <div class="health-score-display">
+                        <div class="health-score-circle" id="healthScore">0</div>
+                        <div class="health-score-bar">
+                            <div class="health-score-fill" id="healthScoreFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calorie Calculator -->
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3>Калории для цели</h3>
+                    <p class="feature-value" id="goalCalories">2000</p>
+                    <p class="feature-description" id="goalDescription">в день для достижения цели</p>
+                </div>
+
+                <!-- BMR -->
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Базовый метаболизм</h3>
+                    <p class="feature-value" id="bmrValue">1700</p>
+                    <p class="feature-description">ккал в покое (Харрис-Бенедикт)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: About Us -->
+        <section id="about" class="section about-section">
+            <div class="section-header">
+                <h2 class="section-title">О HealthCalc</h2>
+                <p class="section-subtitle">Твой персональный помощник на пути к здоровью</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-icon">🏥</div>
+                    <h3>Миссия</h3>
+                    <p>Мы помогаем людям понять свои параметры здоровья и получить практические советы для улучшения образа жизни. Наш сервис дополняет, но не заменяет консультацию врача.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">🔬</div>
+                    <h3>Научный подход</h3>
+                    <p>Используем проверенные формулы расчёта ИМТ, базового метаболизма (Харрис-Бенедикт) и суточной нормы калорий для точных рекомендаций.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">🎯</div>
+                    <h3>Персонализация</h3>
+                    <p>Каждый совет адаптирован под твои параметры: возраст, пол, вес, рост и уровень активности. Получай рекомендации, которые работают именно для тебя.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">📱</div>
+                    <h3>Доступность</h3>
+                    <p>Сервис полностью бесплатный и работает в любом браузере. Твои данные не сохраняются на сервере - всё работает в браузере твоего устройства.</p>
+                </div>
+
+                <div class="disclaimer">
+                    <strong>⚠️ Важно:</strong> HealthCalc — это образовательный инструмент для ориентировочной оценки. Он не заменяет профессиональную медицинскую консультацию. При наличии проблем со здоровьем обратись к врачу или диетологу.
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Contact -->
+        <section id="contact" class="section contact-section">
+            <div class="section-header">
+                <h2 class="section-title">Связаться с нами</h2>
+                <p class="section-subtitle">У тебя есть вопросы или предложения?</p>
+            </div>
+
+            <div class="contact-container">
+                <form class="contact-form" id="contactForm" onsubmit="handleContactForm(event)">
+                    <div class="form-group">
+                        <label for="contactName">Имя</label>
+                        <input type="text" id="contactName" placeholder="Твоё имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email</label>
+                        <input type="email" id="contactEmail" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Сообщение</label>
+                        <textarea id="contactMessage" placeholder="Напиши свой вопрос или предложение..." rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Отправить сообщение</button>
+                    <div class="form-success" id="formSuccess" style="display: none;">
+                        ✅ Спасибо! Твоё сообщение получено.
+                    </div>
+                </form>
+
+                <div class="contact-info">
+                    <div class="info-item">
+                        <span class="info-icon">📧</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@healthcalc.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">💬</span>
+                        <div>
+                            <h4>Соцсети</h4>
+                            <p>@healthcalc</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">🌐</span>
+                        <div>
+                            <h4>Веб-версия</h4>
+                            <p>healthcalc.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 HealthCalc. Все права защищены.</p>
+            <p>Создано с ❤️ для твоего здоровья</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Tips Details -->
+    <div class="modal" id="tipsModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
